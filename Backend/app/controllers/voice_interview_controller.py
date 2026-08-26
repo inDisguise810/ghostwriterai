@@ -1,6 +1,7 @@
 import os
 import subprocess
 import tempfile
+import traceback
 
 from dotenv import load_dotenv
 from fastapi import HTTPException, UploadFile, status
@@ -35,6 +36,9 @@ def transcribe_voice(audio_file: UploadFile) -> str:
     webm_path = None
     wav_path = None
     uploaded_gemini_file = None
+
+    content_type = (audio_file.content_type or "").strip()
+    filename = (audio_file.filename or "").strip()
 
     try:
         # ---------------------------------------------------------
@@ -84,10 +88,13 @@ def transcribe_voice(audio_file: UploadFile) -> str:
             text=True,
         )
 
+        stdout_text = (result.stdout if isinstance(result.stdout, str) else result.stdout.decode("utf-8") if result.stdout else "").strip()
+        stderr_text = (result.stderr if isinstance(result.stderr, str) else result.stderr.decode("utf-8") if result.stderr else "").strip()
+
         if result.returncode != 0:
             raise HTTPException(
                 status_code=500,
-                detail="Audio conversion failed."
+                detail=f"Audio conversion failed: {stderr_text or 'FFmpeg conversion error.'}"
             )
 
         # ---------------------------------------------------------
@@ -112,20 +119,31 @@ def transcribe_voice(audio_file: UploadFile) -> str:
             ],
         )
 
-        transcript = response.text.strip()
+        # Safely extract text from Gemini response
+        raw_transcript = None
+        try:
+            raw_transcript = response.text
+        except Exception:
+            # In case response.text accessor raises an exception on safety/empty candidates
+            if getattr(response, "candidates", None) and response.candidates[0].content.parts:
+                raw_transcript = response.candidates[0].content.parts[0].text
+
+        transcript = (raw_transcript or "").strip()
 
         if not transcript:
             raise HTTPException(
-                status_code=500,
-                detail="Gemini returned an empty transcript."
+                status_code=400,
+                detail="Speech transcription failed: No speech was detected in the audio file. Please try speaking louder and record again."
             )
 
         return transcript
 
     except HTTPException:
+        traceback.print_exc()
         raise
 
     except Exception as e:
+        traceback.print_exc()
         raise HTTPException(
             status_code=500,
             detail=f"Speech transcription failed: {str(e)}"
@@ -173,8 +191,8 @@ def create_voice_interview(db, authenticated_account, interview_data):
         authenticated_account,
     )
 
-    # Make sure the transcript is not empty.
-    if not interview_data.transcript.strip():
+    raw_transcript = (interview_data.transcript or "").strip()
+    if not raw_transcript:
         raise HTTPException(
             status_code=400,
             detail="Transcript cannot be empty.",
@@ -182,7 +200,7 @@ def create_voice_interview(db, authenticated_account, interview_data):
 
     new_interview = VoiceInterview(
         user_id=current_user.id,
-        transcript=interview_data.transcript.strip(),
+        transcript=raw_transcript,
     )
 
     db.add(new_interview)
@@ -231,15 +249,15 @@ def update_voice_interview(
         interview_id,
     )
 
-    # Make sure the edited transcript is not empty.
-    if not interview_data.transcript.strip():
+    raw_transcript = (interview_data.transcript or "").strip()
+    if not raw_transcript:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Transcript cannot be empty.",
         )
 
     # Update the transcript.
-    interview.transcript = interview_data.transcript.strip()
+    interview.transcript = raw_transcript
 
     # Save the change.
     db.commit()
