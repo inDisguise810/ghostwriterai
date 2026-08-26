@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+python-dotenv
+pydantic
+requests
+certifi
+pwdlib[argon2]
+PyJWT
+google-genai
+python-multipart
+google-generativeai
+stripe

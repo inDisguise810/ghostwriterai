@@ -1,0 +1,536 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply m-0 bg-zinc-50 font-sans text-zinc-950 antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    @apply transition;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply text-zinc-950;
+  }
+}
+
+@layer components {
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+  }
+
+  .ui-card {
+    @apply rounded-lg border border-zinc-200 bg-white shadow-sm;
+  }
+
+  .page-title {
+    @apply text-2xl font-semibold tracking-normal text-zinc-950 sm:text-3xl;
+  }
+
+  .page-subtitle {
+    @apply mt-2 max-w-3xl text-sm leading-6 text-zinc-600 sm:text-base;
+  }
+
+  .section-title {
+    @apply text-base font-semibold text-zinc-950;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-wide text-cyan-700;
+  }
+
+  .field-label {
+    @apply text-sm font-semibold text-zinc-800;
+  }
+
+  .form-input {
+    @apply w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-sm shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-cyan-600 focus:ring-4 focus:ring-cyan-100 disabled:cursor-not-allowed disabled:bg-zinc-100 disabled:text-zinc-500;
+  }
+
+  .btn-primary {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300 disabled:text-zinc-500 disabled:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-800 shadow-sm hover:bg-zinc-50 disabled:cursor-not-allowed disabled:bg-zinc-100 disabled:text-zinc-400;
+  }
+
+  .btn-danger {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700 hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-quiet {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .status-success {
+    @apply rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800;
+  }
+
+  .status-error {
+    @apply rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800;
+  }
+
+  .tag-pill {
+    @apply inline-flex items-center rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700;
+  }
+}
+
+/* Guided Interview Feature Styles */
+.interview-layout {
+  display: flex;
+  height: calc(100vh - 170px);
+  margin: -32px -70px; 
+  background: #ffffff;
+}
+
+.interview-sidebar {
+  width: 260px;
+  background: #f4f6fb;
+  border-right: 1px solid #e0e5f2;
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.interview-sidebar-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  cursor: pointer;
+  color: #111111;
+  font-weight: bold;
+}
+
+.interview-sidebar-item:hover {
+  background: #e8ecf5;
+}
+
+.interview-sidebar-title {
+  font-size: 16px;
+}
+
+.interview-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.interview-messages {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.chat-bubble {
+  max-width: 60%;
+  padding: 16px 20px;
+  border-radius: 20px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.chat-bubble.ai {
+  align-self: flex-start;
+  background: #f8f1f1;
+  color: #111111;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+  background: #e4a2a2;
+  color: #111111;
+  border-bottom-right-radius: 4px;
+}
+
+.interview-input-container {
+  padding: 20px 40px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+}
+
+.interview-input-form {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  background: #fff0f0;
+  border-radius: 999px;
+  padding: 6px 6px 6px 24px;
+  flex-direction: row;
+}
+
+.interview-text-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 16px;
+  color: #333;
+}
+
+.interview-text-input::placeholder {
+  color: #888;
+}
+
+.interview-text-input:focus {
+  border: none;
+  outline: none;
+}
+
+.interview-submit-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f6caca;
+  color: #111;
+  border: none;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-top: 0;
+  padding: 0;
+}
+
+.interview-submit-btn:hover {
+  background: #ebbaba;
+}
+
+.interview-submit-btn:disabled {
+  background: #f8e5e5;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  .interview-layout {
+    margin: -32px -20px;
+    flex-direction: column;
+  }
+  .interview-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e0e5f2;
+    padding: 12px 0;
+  }
+  .interview-input-form {
+    padding: 6px 6px 6px 16px;
+  }
+}
+
+/* ===========================
+   Voice Profile Page
+=========================== */
+
+.voice-profile-page{
+    max-width:1200px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+.voice-title{
+    font-size:52px;
+    font-weight:700;
+    margin-bottom:10px;
+    color:#222;
+}
+
+.voice-subtitle{
+    color:#7b8ee8;
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.voice-info-box{
+    background:#dfe5ff;
+    border-radius:25px;
+    padding:30px;
+    margin-bottom:40px;
+    line-height:1.6;
+    font-size:18px;
+}
+
+.voice-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+}
+
+.voice-card{
+    background:#dfe5ff;
+    border-radius:25px;
+    padding:35px;
+}
+
+.voice-card h2{
+    font-size:40px;
+    margin-bottom:25px;
+    border-bottom:2px solid #444;
+    padding-bottom:12px;
+}
+
+.field {
+    margin-top:30px;
+    margin-bottom: 25px;
+}
+
+.field label{
+    display:block;
+    font-size:28px;
+    font-weight:600;
+    margin-bottom:15px;
+    color: #2d2d2d;
+}
+
+.button-row{
+    margin-top:40px;
+    display:flex;
+    justify-content:flex-end;
+    gap:20px;
+}
+
+.button-row button{
+    background:#4b5bf5;
+    color:white;
+    border:none;
+    border-radius:20px;
+    padding:18px 35px;
+    font-size:22px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #d5d8ff;
+    border-radius: 14px;
+    font-size: 15px;
+    background: white;
+    box-sizing: border-box;
+}
+
+.field select:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: #4b5bf5;
+    box-shadow: 0 0 0 3px rgba(75, 91, 245, 0.15);
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* =========================================================
+   VOICE INTERVIEW
+   ========================================================= */
+
+.voice-interview-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.voice-interview-card {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+}
+
+.voice-interview-card h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.voice-interview-card p {
+  line-height: 1.6;
+}
+
+.voice-interview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.voice-interview-textarea {
+  width: 100%;
+  min-height: 260px;
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.voice-interview-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.voice-interview-actions button,
+.voice-interview-card > button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.voice-interview-actions button:disabled,
+.voice-interview-card > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.recording-status {
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+/* ---------- Writing Sample Analyzer ---------- */
+.analyzer-page {
+  max-width: 1100px;
+}
+
+.analyzer-form-card {
+  max-width: 760px;
+  padding: 28px;
+  background: #f7f2f2;
+  border: 1px solid #ead6d6;
+  border-radius: 18px;
+}
+
+.analyzer-form-card textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #b9c5d4;
+  border-radius: 8px;
+  background: #ffffff;
+  resize: vertical;
+}
+
+.analyzer-word-count {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.word-count-ok {
+  padding: 5px 10px;
+  background: #e8f7ee;
+  color: #166534;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.word-count-bad {
+  padding: 5px 10px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.analyzer-submit {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 20px;
+  background: #1688f8;
+  color: #ffffff;
+  border-radius: 999px;
+}
+
+.analyzer-submit:hover {
+  background: #0f73d3;
+}
+
+.analyzer-submit:disabled {
+  background: #91a9d8;
+  cursor: not-allowed;
+}
+
+.analyzer-results h2 {
+  margin: 32px 0 16px;
+}
+
+.analyzer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.analyzer-card {
+  padding: 22px;
+  background: #f7f2f2;
+  border: 1px solid #ead6d6;
+  border-radius: 18px;
+}
+
+.analyzer-card h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.analyzer-big-number {
+  margin: 0 0 10px;
+  font-size: 34px;
+  font-weight: 700;
+  color: #1688f8;
+}
+
+.analyzer-big-number small {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.analyzer-issue-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.analyzer-profile-card {
+  margin-top: 18px;
+}
